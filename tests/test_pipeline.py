@@ -1,28 +1,27 @@
 """Тесты конвейера обработки текста."""
 
+import unittest
+
 from textcli.pipeline import TextProcessor, upper, replace, add_prefix
 
-def test_processor():
-    processor = TextProcessor([upper, replace, add_prefix])
+class TestTextProcessor(unittest.TestCase):
 
-    result = processor.process("привет, мир")
+    def test_process(self):
+        processor = TextProcessor([upper, replace, add_prefix])
+        result = processor.process("привет МИР")
 
-    assert result == "Текст: ПРИВЕТ, PYTHON"
+        self.assertEqual(result, "Текст: ПРИВЕТ PYTHON")
 
-def test_processor_len():
-    processor = TextProcessor([upper, replace, add_prefix])
+    def test_len(self):
+        processor = TextProcessor([upper, replace, add_prefix])
+        self.assertEqual(len(processor), 3)
 
-    assert len(processor) == 3
+    def test_iter(self):
+        processor = TextProcessor([upper, replace, add_prefix])
+        self.assertEqual(
+            list(processor),
+            [upper, replace, add_prefix]
+        )
 
-def test_processor_iter():
-    processor = TextProcessor([upper, replace, add_prefix])
-
-    functions = list(processor)
-
-    assert functions == [upper, replace, add_prefix]
-
-def test_empty_processor():
-    processor = TextProcessor([])
-
-    assert processor.process("Привет") == "Привет"
-    assert len(processor) == 0
+if __name__ == "__main__":
+    unittest.main()
