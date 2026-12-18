@@ -22,11 +22,11 @@ py -m pip install -r requirements.txt
 
 Запуск программы
 
-py main.py examples/input.txt
+py main.py -i data/input.txt
 
 Дополнительные параметры
 
-py main.py examples/input.txt --old "ПРИВЕТ" --new "ЗДРАВСТВУЙ" --prefix "Текст: " --min-length 4
+py main.py -i data/input.txt --old "ПРИВЕТ" --new "ЗДРАВСТВУЙ" --prefix "Текст: " --min-length 4
 
 Тестирование
 
@@ -96,7 +96,7 @@ py -m pytest -v
 
 `py -m pytest -v`
 
-Всего реализовано 17 автоматических тестов.
+Всего реализовано 19 автоматических тестов.
 
 ## Автор
 
@@ -124,6 +124,7 @@ py -m pytest -v
 [2026-12-18 23:18:00] [INFO] Обработка текста завершена.
 [2026-12-18 23:18:00] [INFO] Результат сохранён.
 [2026-12-18 23:18:00] [INFO] Программа завершила работу.
+```
 ## Репозиторий
 
 GitHub: https://github.com/Varyaaaxvi/text-cli
@@ -135,6 +136,7 @@ GitHub: https://github.com/Varyaaaxvi/text-cli
 Привет мир!
 Это пример текста для обработки.
 Python — удобный язык программирования.
+```
 ## Демонстрационный запуск
 
 Для демонстрации основных возможностей проекта
