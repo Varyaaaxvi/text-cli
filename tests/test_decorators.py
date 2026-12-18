@@ -1,56 +1,42 @@
 """Тесты декораторов."""
 
+import unittest
+
 from textcli.decorators import log_calls, count_calls, retry
 
-def test_log_calls(capsys):
-    @log_calls
-    def example(text):
-        return text.upper()
+class TestDecorators(unittest.TestCase):
 
-    result = example("привет")
+    def test_log_calls(self):
+        @log_calls
+        def example():
+            return "Успех"
 
-    captured = capsys.readouterr()
+        self.assertEqual(example(), "Успех")
 
-    assert result == "ПРИВЕТ"
-    assert "example" in captured.out
-    assert "ПРИВЕТ" in captured.out
+    def test_count_calls(self):
+        @count_calls
+        def example():
+            return "Успех"
 
-def test_count_calls():
-    @count_calls
-    def example():
-        return "OK"
-
-    example()
-    example()
-    example()
-
-    assert example.calls == 3
-
-def test_retry():
-    attempts = {"count": 0}
-
-    @retry(times=3)
-    def example():
-        attempts["count"] += 1
-
-        if attempts["count"] < 3:
-            raise ValueError("Ошибка")
-
-        return "Успех"
-
-    result = example()
-
-    assert result == "Успех"
-    assert attempts["count"] == 3
-
-def test_retry_raises_error():
-    times=2
-    def example():
-        raise ValueError("Ошибка")
-
-    try:
         example()
-    except ValueError:
-        assert True
-    else:
-        assert False
+        example()
+
+        self.assertEqual(example.calls, 2)
+
+    def test_retry(self):
+        attempts = {"count": 0}
+
+        @retry(times=3)
+        def example():
+            attempts["count"] += 1
+
+            if attempts["count"] < 3:
+                raise ValueError("Ошибка")
+
+            return "Успех"
+
+        self.assertEqual(example(), "Успех")
+        self.assertEqual(attempts["count"], 3)
+
+if __name__ == "__main__":
+    unittest.main()

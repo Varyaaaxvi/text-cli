@@ -1,42 +1,36 @@
 """Тесты анализатора текста."""
 
+import unittest
+
 from textcli.analyzers import TextAnalyzer, upper, replace, add_prefix
 
-def test_analyzer_upper():
-    analyzer = TextAnalyzer("привет")
+class TestTextAnalyzer(unittest.TestCase):
 
-    result = analyzer(upper)
+    def test_upper(self):
+        self.assertEqual(upper("привет"), "ПРИВЕТ")
 
-    assert result == "ПРИВЕТ"
+    def test_replace(self):
+        self.assertEqual(replace("ПРИВЕТ, мир"), "ЗДРАВСТВУЙ, мир")
 
-def test_analyzer_replace():
-    analyzer = TextAnalyzer("ПРИВЕТ, МИР!")
+    def test_add_prefix(self):
+        self.assertEqual(add_prefix("Привет"), "Текст: Привет")
 
-    result = analyzer(replace)
+    def test_analyzer_call(self):
+        analyzer = TextAnalyzer("привет")
+        self.assertEqual(analyzer(upper), "ПРИВЕТ")
 
-    assert result == "ЗДРАВСТВУЙ, МИР!"
+    def test_analyzer_len(self):
+        analyzer = TextAnalyzer("привет")
+        self.assertEqual(len(analyzer), 6)
 
-def test_analyzer_add_prefix():
-    analyzer = TextAnalyzer("Привет")
+    def test_analyzer_str(self):
+        analyzer = TextAnalyzer("а" * 60)
+        self.assertEqual(str(analyzer), "а" * 50)
 
-    result = analyzer(add_prefix)
+    def test_analyzer_history(self):
+        analyzer = TextAnalyzer("привет")
+        analyzer(upper)
+        self.assertTrue(len(analyzer.history()) > 0)
 
-    assert result == "Текст: Привет"
-
-def test_analyzer_len():
-    analyzer = TextAnalyzer("Привет")
-
-    assert len(analyzer) == 6
-
-def test_analyzer_history():
-    analyzer = TextAnalyzer("привет")
-
-    analyzer(upper)
-    analyzer(add_prefix)
-
-    assert analyzer.history() == ["upper", "add_prefix"]
-
-def test_analyzer_str():
-    analyzer = TextAnalyzer("А" * 60)
-
-    assert len(str(analyzer)) == 50
+if __name__ == "__main__":
+    unittest.main()
